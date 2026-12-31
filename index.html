@@ -50,6 +50,33 @@
 .adel-coffee-slide .coffee-art{width:min(47vw,520px);max-height:510px}
 @media(max-width:760px){.adel-coffee-slide .hero-copy{top:14px;right:5%;width:90%;padding:8px 12px}.adel-coffee-slide .hero-copy h1{font-size:23px}.adel-coffee-slide .hero-copy p{font-size:11px}.adel-coffee-slide .coffee-art{width:min(76vw,350px);margin-top:110px}}
 
+
+.adel-line-slide{background-color:#ead6b7!important;background-image:none!important}
+.adel-line-slide:before{background:repeating-linear-gradient(0deg,transparent 0 42px,rgba(91,70,48,.04) 43px,transparent 44px),repeating-linear-gradient(90deg,transparent 0 62px,rgba(91,70,48,.03) 63px,transparent 64px),linear-gradient(135deg,#ead6b7,#f0e2c9)!important}
+.adel-line-slide .hero-copy{position:absolute;right:5.5%;top:32px;margin:0;padding:12px 18px;width:min(290px,32%);background:rgba(246,241,231,.8);border-right:2px solid #b39a78}
+.adel-line-slide .hero-copy h1{font-size:clamp(23px,2.7vw,34px);line-height:1.45;margin:8px 0}
+.adel-line-slide .hero-copy p{font-size:12px;line-height:1.9;margin-bottom:12px}
+.adel-line-slide .eyebrow{font-size:9px}
+.adel-line-slide .coffee-stage{justify-content:center;padding:0}
+.motion-art{width:min(48vw,530px);max-height:510px;overflow:visible;pointer-events:auto;cursor:pointer}
+.motion-art .outline{fill:#f6f1e7;stroke:#594632;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.motion-art .line{fill:none;stroke:#594632;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.motion-art .oil{fill:#b39a78;transform-box:fill-box;transform-origin:center}
+.motion-art .flow{fill:none;stroke:#b39a78;stroke-width:5;stroke-linecap:round;stroke-dasharray:80;stroke-dashoffset:80}
+.motion-art .moving{opacity:0}
+.motion-art:hover .moving,.motion-art:focus .moving{animation:oilMove .8s ease-out .25s forwards}
+.motion-art:hover .flow,.motion-art:focus .flow{animation:oilPour 1.4s ease-in-out .7s forwards}
+.motion-art:hover .oil,.motion-art:focus .oil{animation:oilPulse .8s ease-in-out .6s 2}
+.motion-art .honey-flow{stroke:#b88736}
+.motion-art .bee{transform-box:fill-box;transform-origin:center}
+.motion-art:hover .bee,.motion-art:focus .bee{animation:beeFly 1.8s ease-in-out .2s infinite alternate}
+.motion-art:hover .honey-flow,.motion-art:focus .honey-flow{animation:oilPour 1.3s ease-in-out .5s forwards}
+@keyframes oilMove{to{opacity:1;transform:translateY(8px)}}
+@keyframes oilPour{to{stroke-dashoffset:0}}
+@keyframes oilPulse{50%{transform:scale(1.12)}}
+@keyframes beeFly{to{transform:translate(18px,-12px) rotate(8deg)}}
+@media(max-width:760px){.adel-line-slide .hero-copy{top:12px;right:5%;width:90%;padding:8px 12px}.adel-line-slide .hero-copy h1{font-size:23px}.adel-line-slide .hero-copy p{font-size:11px}.motion-art{width:min(78vw,360px);margin-top:110px}}
+
 </style></head>
 <body>
 <div class="top">انتخابی طبیعی، برای زندگی ساده‌تر</div>
@@ -98,8 +125,8 @@
 <path class="steam" d="M300 408 q-12 -12 0 -24 M315 408 q-12 -12 0 -24 M330 408 q-12 -12 0 -24"/>
 <g class="plant-leaf"><path d="M475 430 q-35 -45 -12 -52 q26 8 12 52 M488 445 q-8 -45 18 -44 q17 21 -18 44 M458 454 q-38 -25 -21 -42 q28 -2 21 42"/></g>
 </svg></div></div>
-<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=2000&q=90')"><div class="hero-copy"><div class="eyebrow">PURE BOTANICAL OILS</div><h1>سادگیِ ناب،<br>از دل طبیعت</h1><p>روغن‌های گیاهی با رنگ، عطر و ویژگی‌های طبیعی خودشان؛ برای انتخابی آگاهانه.</p><a class="cta" href="#products">مشاهده روغن‌ها <span>←</span></a></div></div>
-<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=2000&q=90')"><div class="hero-copy"><div class="eyebrow">A NATURAL COLLECTION</div><h1>از دل زمین،<br>با احترام به طبیعت</h1><p>عسل، ارده و کره‌های طبیعی؛ همراهی خوش‌طعم برای لحظه‌های روزمره.</p><a class="cta" href="#collections">کشف مجموعه عادل <span>←</span></a></div></div>
+<div class="slide adel-line-slide"><div class="hero-copy"><div class="eyebrow">PURE BOTANICAL OILS</div><h1>سادگیِ ناب،<br>از دل طبیعت</h1><p>روغن‌های گیاهی با رنگ، عطر و ویژگی‌های طبیعی خودشان؛ برای انتخابی آگاهانه.</p><a class="cta" href="#products">مشاهده روغن‌ها <span>←</span></a></div><div class="coffee-stage"><svg class="motion-art" tabindex="0" role="img" aria-label="دو دستگاه روغن‌گیر خطی؛ برای شروع انیمیشن موس را روی تصویر ببرید" viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg"><g class="outline"><path d="M92 150 H282 L270 205 H105Z M115 205 H260 V345 H115Z M100 345 H275 V375 H100Z M130 375 V405 H245 V375 M150 150 V105 H225 V150 M170 105 V75 H205 V105"/><path d="M340 150 H530 L518 205 H353Z M363 205 H508 V345 H363Z M348 345 H523 V375 H348Z M378 375 V405 H493 V375 M398 150 V105 H473 V150 M418 105 V75 H453 V105"/></g><g class="line"><circle cx="190" cy="270" r="20"/><circle cx="438" cy="270" r="20"/><path d="M190 250 V290 M170 270 H210 M438 250 V290 M418 270 H458 M120 320 H255 M368 320 H500"/></g><g class="oil"><path d="M290 365 Q300 378 290 390 Q280 378 290 365Z M538 365 Q548 378 538 390 Q528 378 538 365Z"/></g><path class="flow" d="M290 365 V435 M538 365 V435"/><g class="moving"><path class="oil" d="M160 88 q10 -18 20 0 q-10 18 -20 0 M195 88 q10 -18 20 0 q-10 18 -20 0 M410 88 q10 -18 20 0 q-10 18 -20 0 M445 88 q10 -18 20 0 q-10 18 -20 0"/></g><path class="line" d="M275 440 H305 M523 440 H553"/></svg></div></div>
+<div class="slide adel-line-slide"><div class="hero-copy"><div class="eyebrow">A NATURAL COLLECTION</div><h1>از دل زمین،<br>با احترام به طبیعت</h1><p>عسل، ارده و کره‌های طبیعی؛ همراهی خوش‌طعم برای لحظه‌های روزمره.</p><a class="cta" href="#collections">کشف مجموعه عادل <span>←</span></a></div><div class="coffee-stage"><svg class="motion-art" tabindex="0" role="img" aria-label="ظرف عسل و زنبور خطی؛ برای شروع انیمیشن موس را روی تصویر ببرید" viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg"><g class="outline"><path d="M220 130 H400 L390 175 Q420 205 420 250 V405 Q420 435 390 435 H230 Q200 435 200 405 V250 Q200 205 230 175Z M215 115 H405 V145 H215Z M235 95 H385 V115 H235Z"/></g><path class="line" d="M250 300 Q310 280 370 300 M250 330 Q310 310 370 330"/><path class="honey-flow flow" d="M310 175 V270"/><g class="moving"><path class="honey-flow" d="M300 270 Q310 290 320 270" fill="none" stroke-width="5"/><path class="line" d="M250 360 H370"/></g><g class="bee"><ellipse cx="470" cy="190" rx="22" ry="13" fill="#b39a78" stroke="#594632" stroke-width="2"/><path class="line" d="M460 178 L455 164 M480 178 L487 164 M460 190 V203 M472 180 V202"/><ellipse cx="455" cy="172" rx="13" ry="8" fill="#f6f1e7" stroke="#594632" stroke-width="1.5"/><ellipse cx="482" cy="171" rx="13" ry="8" fill="#f6f1e7" stroke="#594632" stroke-width="1.5"/></g><path class="line" d="M150 420 Q115 380 145 350 Q175 320 190 350 M430 420 Q465 380 435 350 Q405 320 390 350"/></svg></div></div>
 <div class="slide-nav"><button class="dot active" aria-label="اسلاید اول"></button><button class="dot" aria-label="اسلاید دوم"></button><button class="dot" aria-label="اسلاید سوم"></button></div><div class="arrows"><button id="prev" aria-label="قبلی">←</button><button id="next" aria-label="بعدی">→</button></div>
 </section>
 <section class="section" id="collections"><div class="section-head"><div><small>EXPLORE ADEL</small><h2>دنیای محصولات عادل</h2></div><a class="view" href="#products">مشاهده همه محصولات</a></div><div class="categories">
