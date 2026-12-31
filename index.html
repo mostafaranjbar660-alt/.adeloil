@@ -9,13 +9,84 @@
 <style>
 :root{--paper:#f6f1e7;--cream:#eee8dc;--ink:#354638;--olive:#849974;--gold:#b39a78;--muted:#77796e;--white:#fffdf8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.top{height:34px;background:var(--ink);color:#f6f1e7;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.3px}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 7.5%;border-bottom:1px solid #35463818;background:#f6f1e7ed}.logo{font-family:Georgia,serif;font-size:31px;letter-spacing:5px;font-weight:600;direction:ltr}.links{display:flex;gap:32px;font-size:13px;color:#596452}.links a:hover{color:var(--gold)}.actions{display:flex;gap:18px;font-size:12px}.hero{position:relative;min-height:570px;overflow:hidden;background:#d9d1c2}.slide{display:none;min-height:570px;position:relative;align-items:center;background-size:cover;background-position:center}.slide.active{display:flex;animation:fade .65s ease}.slide:before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(246,241,231,.96) 0%,rgba(246,241,231,.83) 35%,rgba(246,241,231,.08) 100%)}.slide:nth-child(2):before{background:linear-gradient(270deg,rgba(246,241,231,.95),rgba(246,241,231,.72) 40%,rgba(246,241,231,.05))}.hero-copy{position:relative;z-index:1;width:min(510px,80%);margin-right:12%;padding:50px 0}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);direction:ltr;text-align:right}.hero h1{font-size:clamp(34px,4.2vw,56px);font-weight:400;line-height:1.55;margin:20px 0 12px}.hero p{font-size:14px;line-height:2.2;color:#62675c;max-width:400px;margin:0 0 28px}.cta{display:inline-flex;align-items:center;gap:28px;padding:13px 22px;background:var(--ink);color:white;font-size:12px;transition:.25s}.cta:hover{background:var(--olive);transform:translateY(-2px)}.slide-nav{position:absolute;z-index:3;bottom:28px;right:12%;display:flex;align-items:center;gap:12px}.dot{width:7px;height:7px;border:0;border-radius:50%;background:#a5a99a;padding:0;cursor:pointer}.dot.active{width:25px;border-radius:8px;background:var(--ink)}.arrows{position:absolute;z-index:3;bottom:20px;left:7.5%;display:flex;gap:8px}.arrows button{width:38px;height:38px;border:1px solid #35463855;background:#f6f1e7aa;color:var(--ink);cursor:pointer}.section{padding:90px 8%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}.section-head small{color:var(--gold);letter-spacing:2px;direction:ltr}.section h2{font-weight:400;font-size:30px;margin:8px 0 0}.view{font-size:12px;border-bottom:1px solid var(--gold);padding-bottom:7px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.category{min-height:220px;background:var(--cream);padding:26px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}.category:hover{background:#e5dfd1;transform:translateY(-4px)}.category .num{font-family:Georgia,serif;color:var(--gold);font-size:13px;direction:ltr}.category h3{font-weight:400;font-size:18px;margin:0 0 8px}.category p{font-size:11px;color:var(--muted);margin:0}.category .line{height:1px;width:34px;background:var(--gold);margin-bottom:20px}.feature{display:grid;grid-template-columns:1fr 1fr;min-height:390px;background:#e8e2d6}.feature-img{background:url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1400&q=85') center/cover;min-height:390px}.feature-copy{padding:65px 12%;display:flex;flex-direction:column;justify-content:center}.feature-copy h2{font-size:31px;line-height:1.7}.feature-copy p{font-size:13px;color:#6b7065;line-height:2.2}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:var(--white);padding:14px 14px 22px;text-align:center}.product img{width:100%;height:260px;object-fit:cover;background:#eee8dc;display:block}.product h3{font-size:15px;font-weight:500;margin:18px 0 5px}.product span{font-size:11px;color:var(--muted)}.product a{display:inline-block;font-size:11px;border-bottom:1px solid var(--gold);margin-top:15px;padding-bottom:5px}.quote{background:var(--ink);color:var(--paper);text-align:center;padding:76px 20px}.quote p{font-size:clamp(20px,3vw,31px);font-weight:300;margin:0 0 15px}.quote span{font-size:11px;color:#c6b69b;letter-spacing:2px;direction:ltr;display:block}.footer{padding:48px 8%;display:flex;justify-content:space-between;align-items:center}.footer .logo{font-size:25px}.footer p{font-size:11px;color:var(--muted)}@keyframes fade{from{opacity:.55}to{opacity:1}}@media(max-width:760px){.nav{padding:0 5%;height:70px}.links{display:none}.hero,.slide{min-height:530px}.hero-copy{margin-right:8%;width:78%}.slide:before{background:linear-gradient(270deg,rgba(246,241,231,.96),rgba(246,241,231,.75) 65%,rgba(246,241,231,.2))}.section{padding:60px 5%}.categories{grid-template-columns:repeat(2,1fr)}.category{min-height:175px;padding:18px}.feature{grid-template-columns:1fr}.feature-img{min-height:260px;order:2}.feature-copy{padding:42px 8%}.products{grid-template-columns:1fr}.product img{height:300px}.actions{gap:10px}.footer{padding:35px 5%;gap:15px;flex-direction:column;text-align:center}}
+
+/* Interactive coffee illustration */
+.coffee-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-left:9%;z-index:1;pointer-events:none}
+.coffee-art{width:min(48vw,560px);height:auto;overflow:visible;pointer-events:auto;cursor:pointer}
+.coffee-art *{vector-effect:non-scaling-stroke}
+.coffee-art .stroke{fill:#f6f1e7;stroke:#594632;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.coffee-art .detail{fill:none;stroke:#594632;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.coffee-art .bean{fill:#8a6544;stroke:#594632;stroke-width:1.6;transform-box:fill-box;transform-origin:center}
+.coffee-art .drop{fill:#9a6337;opacity:0}
+.coffee-art .steam{fill:none;stroke:#8a755e;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:5 8;opacity:0}
+.coffee-art .pour{stroke:#9a6337;stroke-width:4;stroke-linecap:round;stroke-dasharray:70;stroke-dashoffset:70}
+.coffee-art .indicator{fill:#849974}
+.coffee-art .beans-fall{opacity:0;transform:translateY(-18px)}
+.coffee-art .cup-coffee{transform:scaleY(0);transform-origin:bottom}
+.coffee-art .plant-leaf{fill:#849974;stroke:#354638;stroke-width:1.6}
+.coffee-art:hover .beans-fall,.coffee-art:focus .beans-fall{animation:beanDrop .7s ease-out .05s forwards}
+.coffee-art:hover .indicator,.coffee-art:focus .indicator{animation:lights .6s ease-in-out .55s both}
+.coffee-art:hover .pour,.coffee-art:focus .pour{animation:pourCoffee 1.3s ease-in-out 1s forwards}
+.coffee-art:hover .cup-coffee,.coffee-art:focus .cup-coffee{animation:fillCup .9s ease-out 1.9s forwards}
+.coffee-art:hover .steam,.coffee-art:focus .steam{animation:steamRise 1.5s ease-in-out 2.5s infinite}
+.coffee-art:hover .bean,.coffee-art:focus .bean{animation:beanWiggle .5s ease-in-out .5s}
+@keyframes beanDrop{to{opacity:1;transform:translateY(12px)}}
+@keyframes lights{50%{fill:#b39a78;filter:drop-shadow(0 0 5px #b39a78)}}
+@keyframes pourCoffee{to{stroke-dashoffset:0}}
+@keyframes fillCup{to{transform:scaleY(1)}}
+@keyframes steamRise{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-15px)}}
+@keyframes beanWiggle{50%{transform:rotate(12deg)}}
+@media(max-width:760px){.coffee-stage{padding-left:0;justify-content:center;align-items:flex-end;padding-bottom:28px}.coffee-art{width:min(84vw,390px);opacity:.92}.hero-copy{z-index:2}.slide:before{background:linear-gradient(0deg,rgba(246,241,231,.92),rgba(246,241,231,.55) 48%,rgba(246,241,231,.08))}}
+@media(prefers-reduced-motion:reduce){.coffee-art *{animation:none!important}}
+
 </style></head>
 <body>
 <div class="top">انتخابی طبیعی، برای زندگی ساده‌تر</div>
 <header class="nav"><a class="logo" href="#">ADEL</a><nav class="links"><a href="#home">خانه</a><a href="#collections">دسته‌بندی‌ها</a><a href="#story">درباره عادل</a><a href="#products">محصولات</a></nav><div class="actions"><a href="#products">جست‌وجو</a><a href="#products">سبد خرید</a></div></header>
 <main id="home">
 <section class="hero" aria-label="اسلایدر محصولات عادل">
-<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=2000&q=90')"><div class="hero-copy"><div class="eyebrow">NATURE, SIMPLIFIED</div><h1>طعم نابِ<br>طبیعت را انتخاب کن</h1><p>مجموعه‌ای از عسل، روغن‌ها و خوراکی‌های طبیعی؛ با نگاهی ساده، دقیق و بی‌تکلف.</p><a class="cta" href="#products">دیدن محصولات <span>←</span></a></div></div>
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=2000&q=90')"><div class="hero-copy"><div class="eyebrow">NATURE, SIMPLIFIED</div><h1>طعم نابِ<br>طبیعت را انتخاب کن</h1><p>مجموعه‌ای از عسل، روغن‌ها و خوراکی‌های طبیعی؛ با نگاهی ساده، دقیق و بی‌تکلف.</p><a class="cta" href="#products">دیدن محصولات <span>←</span></a></div>
+<div class="coffee-stage">
+<svg class="coffee-art" tabindex="0" role="img" aria-label="دستگاه اسپرسوساز؛ برای شروع حرکت موس را روی تصویر ببرید" viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg">
+<g class="stroke">
+<path d="M205 102 Q205 75 228 75 H365 Q390 75 390 102 L379 151 H216Z"/>
+<path d="M118 160 Q118 137 145 137 H480 Q506 137 514 161 L527 294 Q529 316 506 321 H126 Q102 316 105 294Z"/>
+<path d="M131 161 H500" fill="none"/>
+<path d="M245 321 H380 L369 352 H257Z"/>
+<path d="M268 352 H356 L350 370 H274Z"/>
+<path d="M132 321 L138 390 L119 414 L95 414 L105 390 L109 321Z"/>
+<path d="M490 321 L485 386 L507 402 L525 402 L513 380 L514 321Z"/>
+<path d="M105 414 H519 L539 452 Q545 470 522 474 H99 Q78 470 86 451Z"/>
+<path d="M148 474 L145 487 H168 L174 474 M470 474 L476 487 H499 L494 474"/>
+</g>
+<g class="detail">
+<circle cx="170" cy="228" r="26"/><circle cx="324" cy="226" r="35"/>
+<path d="M324 226 L340 209 M324 198 V203 M352 226 H347 M324 254 V249 M296 226 H301"/>
+<circle cx="226" cy="207" r="5"/><circle cx="226" cy="245" r="5"/>
+<circle cx="405" cy="225" r="16"/><circle cx="452" cy="225" r="16"/><circle cx="499" cy="225" r="16"/>
+<path d="M400 225 l8 -5 v10z M447 225 l8 -5 v10z M494 225 l8 -5 v10z"/>
+<path d="M185 270 h34 M190 279 h29 M195 288 h24"/>
+<path d="M392 258 L495 279 L488 295 L385 274Z"/>
+<path d="M266 369 H360 M277 377 H350 M140 438 H485"/>
+</g>
+<g class="bean">
+<ellipse cx="244" cy="102" rx="8" ry="12"/><path d="M240 94 q9 8 1 16" fill="none"/>
+<ellipse cx="266" cy="96" rx="8" ry="12"/><path d="M262 88 q9 8 1 16" fill="none"/>
+<ellipse cx="288" cy="103" rx="8" ry="12"/><path d="M284 95 q9 8 1 16" fill="none"/>
+<ellipse cx="310" cy="96" rx="8" ry="12"/><path d="M306 88 q9 8 1 16" fill="none"/>
+<ellipse cx="332" cy="103" rx="8" ry="12"/><path d="M328 95 q9 8 1 16" fill="none"/>
+<ellipse cx="354" cy="96" rx="8" ry="12"/><path d="M350 88 q9 8 1 16" fill="none"/>
+</g>
+<g class="beans-fall bean">
+<ellipse cx="260" cy="128" rx="6" ry="9"/><ellipse cx="293" cy="133" rx="6" ry="9"/><ellipse cx="327" cy="127" rx="6" ry="9"/>
+</g>
+<circle class="indicator" cx="226" cy="207" r="4"/>
+<path class="pour" d="M309 370 V418"/>
+<path class="stroke" d="M285 418 H333 L328 452 Q309 462 290 452Z"/>
+<path class="cup-coffee" d="M289 420 H329 L325 443 Q309 450 293 443Z" fill="#9a6337"/>
+<path class="steam" d="M300 408 q-12 -12 0 -24 M315 408 q-12 -12 0 -24 M330 408 q-12 -12 0 -24"/>
+<g class="plant-leaf"><path d="M475 430 q-35 -45 -12 -52 q26 8 12 52 M488 445 q-8 -45 18 -44 q17 21 -18 44 M458 454 q-38 -25 -21 -42 q28 -2 21 42"/></g>
+</svg></div></div>
 <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=2000&q=90')"><div class="hero-copy"><div class="eyebrow">PURE BOTANICAL OILS</div><h1>سادگیِ ناب،<br>از دل طبیعت</h1><p>روغن‌های گیاهی با رنگ، عطر و ویژگی‌های طبیعی خودشان؛ برای انتخابی آگاهانه.</p><a class="cta" href="#products">مشاهده روغن‌ها <span>←</span></a></div></div>
 <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=2000&q=90')"><div class="hero-copy"><div class="eyebrow">A NATURAL COLLECTION</div><h1>از دل زمین،<br>با احترام به طبیعت</h1><p>عسل، ارده و کره‌های طبیعی؛ همراهی خوش‌طعم برای لحظه‌های روزمره.</p><a class="cta" href="#collections">کشف مجموعه عادل <span>←</span></a></div></div>
 <div class="slide-nav"><button class="dot active" aria-label="اسلاید اول"></button><button class="dot" aria-label="اسلاید دوم"></button><button class="dot" aria-label="اسلاید سوم"></button></div><div class="arrows"><button id="prev" aria-label="قبلی">←</button><button id="next" aria-label="بعدی">→</button></div>
