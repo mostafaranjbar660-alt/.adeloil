@@ -138,6 +138,43 @@ background-size:100% 100%!important}
 @keyframes cupToGirl{to{transform:translate(125px,-53px) scale(.82)}}
 @keyframes girlSip{50%{transform:translate(0,-5px) rotate(-2deg)}}
 
+
+/* Rebuilt interactive hero slider */
+.adel-coffee-slide{
+ background-color:#eee5d3!important;
+ background-image:
+ radial-gradient(ellipse 22% 43% at 51% 42%,#e9b766 0 98%,transparent 100%),
+ radial-gradient(ellipse 45% 28% at 5% 38%,#d4c1a2 0 98%,transparent 100%),
+ radial-gradient(ellipse 62% 30% at 83% 70%,#393936 0 98%,transparent 100%),
+ radial-gradient(ellipse 38% 23% at 78% 96%,#b86e43 0 98%,transparent 100%),
+ linear-gradient(180deg,#eee5d3 0%,#eee5d3 48%,#e5d7c0 100%)!important;
+ background-size:cover!important;
+}
+.adel-coffee-slide:before{background:linear-gradient(270deg,rgba(246,241,231,.96) 0%,rgba(246,241,231,.78) 27%,rgba(246,241,231,.02) 58%)!important;z-index:0}
+.adel-coffee-slide:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.3'/%3E%3C/svg%3E")}
+.adel-coffee-slide .hero-copy{z-index:3}
+.adel-coffee-slide .coffee-stage{z-index:2;pointer-events:none}
+.adel-coffee-slide .coffee-art{width:min(48vw,560px);max-height:88%;pointer-events:auto;position:relative;filter:drop-shadow(0 10px 12px rgba(62,47,34,.14))}
+.adel-coffee-slide .coffee-girl{opacity:0;transform:translate(12px,12px);transform-origin:430px 390px}
+.adel-coffee-slide .takeaway-cup{transform-box:fill-box;transform-origin:center}
+.adel-coffee-slide .coffee-art .pour{stroke-dasharray:70;stroke-dashoffset:70}
+.adel-coffee-slide .coffee-art .cup-coffee{transform:scaleY(0);transform-origin:bottom}
+.adel-coffee-slide .coffee-art.brewing .beans-fall{animation:beanDrop .7s ease-out forwards}
+.adel-coffee-slide .coffee-art.brewing .indicator{animation:lights .7s ease-in-out .35s both}
+.adel-coffee-slide .coffee-art.brewing .pour{animation:pourCoffee 1.15s ease-in-out .75s forwards}
+.adel-coffee-slide .coffee-art.brewing .cup-coffee{animation:fillCup .8s ease-out 1.75s forwards}
+.adel-coffee-slide .coffee-art.brewing .steam{animation:steamRise 1.4s ease-in-out 2.45s 2}
+.adel-coffee-slide .coffee-art.brewing .coffee-girl{animation:girlAppear .7s ease-out 2.75s forwards, girlSip .65s ease-in-out 4s 2}
+.adel-coffee-slide .coffee-art.brewing .takeaway-cup{animation:cupToGirl 1s cubic-bezier(.3,.7,.2,1) 3.25s forwards}
+@keyframes beanDrop{0%{opacity:0;transform:translateY(-18px)}100%{opacity:1;transform:translateY(12px)}}
+@keyframes lights{50%{fill:#b39a78;filter:drop-shadow(0 0 5px #b39a78)}}
+@keyframes pourCoffee{to{stroke-dashoffset:0}}
+@keyframes fillCup{to{transform:scaleY(1)}}
+@keyframes steamRise{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-15px)}}
+@keyframes girlAppear{to{opacity:1;transform:translate(0,0)}}
+@keyframes cupToGirl{to{transform:translate(115px,-48px) scale(.8)}}
+@keyframes girlSip{50%{transform:translate(0,-5px) rotate(-2deg)}}
+@media(max-width:760px){.adel-coffee-slide .coffee-art{width:min(76vw,430px);transform:translateY(100px)}.adel-coffee-slide .hero-copy{align-self:flex-start;margin-top:8px}.adel-coffee-slide:before{background:linear-gradient(180deg,rgba(246,241,231,.96),rgba(246,241,231,.68) 42%,rgba(246,241,231,.04))!important}}
 </style></head>
 <body>
 <div class="top">انتخابی طبیعی، برای زندگی ساده‌تر</div>
@@ -215,5 +252,32 @@ background-size:100% 100%!important}
 <section class="quote"><p>«سادگیِ ناب، طعمِ واقعی»</p><span>PURE BY NATURE · ADEL</span></section>
 </main><footer class="footer"><a class="logo" href="#">ADEL</a><p>عادل؛ دنیایی از محصولات طبیعی</p><p>© ADEL — تمامی حقوق محفوظ است.</p></footer>
 <script>
-(()=>{const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')];let current=0,timer;function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));}function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),5500)}dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);restart()}));document.getElementById('next').addEventListener('click',()=>{show(current+1);restart()});document.getElementById('prev').addEventListener('click',()=>{show(current-1);restart()});const coffee=document.querySelector('.adel-coffee-slide .coffee-art');if(coffee){coffee.addEventListener('mouseenter',()=>clearInterval(timer));coffee.addEventListener('mouseleave',restart);coffee.addEventListener('focus',()=>clearInterval(timer));coffee.addEventListener('blur',restart);coffee.addEventListener('touchstart',()=>clearInterval(timer),{passive:true});}restart();})();
+(()=> {
+ const slides=[...document.querySelectorAll('.slide')];
+ const dots=[...document.querySelectorAll('.dot')];
+ const next=document.getElementById('next'),prev=document.getElementById('prev');
+ let current=0,timer=null,paused=false;
+ function show(n){
+  current=(n+slides.length)%slides.length;
+  slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+  dots.forEach((d,i)=>d.classList.toggle('active',i===current));
+ }
+ function stop(){clearInterval(timer);timer=null}
+ function start(){stop();if(!paused)timer=setInterval(()=>show(current+1),6500)}
+ dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start()}));
+ next?.addEventListener('click',()=>{show(current+1);start()});
+ prev?.addEventListener('click',()=>{show(current-1);start()});
+ const coffee=document.querySelector('.adel-coffee-slide .coffee-art');
+ if(coffee){
+  const begin=()=>{paused=true;stop();coffee.classList.remove('brewing');void coffee.offsetWidth;coffee.classList.add('brewing')};
+  const end=()=>{paused=false;coffee.classList.remove('brewing');start()};
+  coffee.addEventListener('mouseenter',begin);
+  coffee.addEventListener('mouseleave',end);
+  coffee.addEventListener('focus',begin);
+  coffee.addEventListener('blur',end);
+  coffee.addEventListener('touchstart',begin,{passive:true});
+  coffee.addEventListener('touchend',()=>{setTimeout(end,5200)},{passive:true});
+ }
+ start();
+})();
 </script></body></html>
