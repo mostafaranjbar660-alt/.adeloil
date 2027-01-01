@@ -228,6 +228,18 @@ background-size:100% 100%!important}
 @keyframes cupToGirl{to{transform:translate(115px,-48px) scale(.8)}}
 @keyframes girlSip{50%{transform:translate(0,-5px) rotate(-2deg)}}
 @media(max-width:760px){.adel-coffee-slide .coffee-art{width:min(76vw,390px)!important;transform:translateY(90px)}.adel-coffee-slide .hero-copy{display:block!important;top:10px;right:5%;width:90%;margin:0}.adel-coffee-slide:before{display:block!important;background:linear-gradient(180deg,rgba(246,241,231,.96),rgba(246,241,231,.68) 42%,rgba(246,241,231,.04))!important}}
+
+/* Use repository asset 032.png as the actual coffee hero artwork */
+.adel-coffee-slide .coffee-stage{position:absolute;inset:0;display:flex!important;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+.adel-coffee-slide .coffee-art{display:block!important;width:min(54vw,650px)!important;height:auto!important;max-height:calc(100% - 24px);object-fit:contain;overflow:visible;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 10px 12px rgba(67,50,37,.12));transform-origin:50% 70%;transition:transform .35s ease,filter .35s ease}
+.adel-coffee-slide .coffee-art.brewing{animation:machineWake .8s ease-out both,coffeeBrewing 2.2s ease-in-out .8s infinite}
+.adel-coffee-slide .coffee-stage:after{content:"";position:absolute;left:50%;top:70%;width:4px;height:0;border-radius:4px;background:#986039;opacity:0;pointer-events:none;transform:translateX(-50%);z-index:3}
+.adel-coffee-slide .coffee-stage:has(.coffee-art.brewing):after{animation:espressoStream 1.4s ease-in-out .5s 2}
+@keyframes machineWake{0%{transform:scale(.97);filter:brightness(.92)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes coffeeBrewing{0%,100%{filter:drop-shadow(0 10px 12px rgba(67,50,37,.12))}50%{filter:drop-shadow(0 12px 16px rgba(139,91,49,.24))}}
+@keyframes espressoStream{0%{height:0;opacity:0}20%{height:24px;opacity:.95}75%{height:24px;opacity:.95}100%{height:0;opacity:0}}
+@media(max-width:760px){.adel-coffee-slide .coffee-art{width:min(82vw,430px)!important;max-height:72%;margin-top:110px}}
+@media(prefers-reduced-motion:reduce){.adel-coffee-slide .coffee-art,.adel-coffee-slide .coffee-stage:after{animation:none!important}}
 </style></head>
 <body>
 <div class="top">انتخابی طبیعی، برای زندگی ساده‌تر</div>
@@ -236,55 +248,7 @@ background-size:100% 100%!important}
 <section class="hero" aria-label="اسلایدر محصولات عادل">
 <div class="slide active adel-coffee-slide" style="background-color:#ead6b7;background-image:none"><div class="hero-copy"><div class="eyebrow">NATURE, SIMPLIFIED</div><h1>طعم نابِ<br>طبیعت را انتخاب کن</h1><p>مجموعه‌ای از عسل، روغن‌ها و خوراکی‌های طبیعی؛ با نگاهی ساده، دقیق و بی‌تکلف.</p><a class="cta" href="#products">دیدن محصولات <span>←</span></a></div>
 <div class="coffee-stage">
-<svg class="coffee-art" tabindex="0" role="img" aria-label="دستگاه اسپرسوساز؛ برای شروع حرکت موس را روی تصویر ببرید" viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg">
-<g class="stroke">
-<path d="M205 102 Q205 75 228 75 H365 Q390 75 390 102 L379 151 H216Z"/>
-<path d="M118 160 Q118 137 145 137 H480 Q506 137 514 161 L527 294 Q529 316 506 321 H126 Q102 316 105 294Z"/>
-<path d="M131 161 H500" fill="none"/>
-<path d="M245 321 H380 L369 352 H257Z"/>
-<path d="M268 352 H356 L350 370 H274Z"/>
-<path d="M132 321 L138 390 L119 414 L95 414 L105 390 L109 321Z"/>
-<path d="M490 321 L485 386 L507 402 L525 402 L513 380 L514 321Z"/>
-<path d="M105 414 H519 L539 452 Q545 470 522 474 H99 Q78 470 86 451Z"/>
-<path d="M148 474 L145 487 H168 L174 474 M470 474 L476 487 H499 L494 474"/>
-</g>
-<g class="detail">
-<circle cx="170" cy="228" r="26"/><circle cx="324" cy="226" r="35"/>
-<path d="M324 226 L340 209 M324 198 V203 M352 226 H347 M324 254 V249 M296 226 H301"/>
-<circle cx="226" cy="207" r="5"/><circle cx="226" cy="245" r="5"/>
-<circle cx="405" cy="225" r="16"/><circle cx="452" cy="225" r="16"/><circle cx="499" cy="225" r="16"/>
-<path d="M400 225 l8 -5 v10z M447 225 l8 -5 v10z M494 225 l8 -5 v10z"/>
-<path d="M185 270 h34 M190 279 h29 M195 288 h24"/>
-<path d="M392 258 L495 279 L488 295 L385 274Z"/>
-<path d="M266 369 H360 M277 377 H350 M140 438 H485"/>
-</g>
-<g class="bean">
-<ellipse cx="244" cy="102" rx="8" ry="12"/><path d="M240 94 q9 8 1 16" fill="none"/>
-<ellipse cx="266" cy="96" rx="8" ry="12"/><path d="M262 88 q9 8 1 16" fill="none"/>
-<ellipse cx="288" cy="103" rx="8" ry="12"/><path d="M284 95 q9 8 1 16" fill="none"/>
-<ellipse cx="310" cy="96" rx="8" ry="12"/><path d="M306 88 q9 8 1 16" fill="none"/>
-<ellipse cx="332" cy="103" rx="8" ry="12"/><path d="M328 95 q9 8 1 16" fill="none"/>
-<ellipse cx="354" cy="96" rx="8" ry="12"/><path d="M350 88 q9 8 1 16" fill="none"/>
-</g>
-<g class="beans-fall bean">
-<ellipse cx="260" cy="128" rx="6" ry="9"/><ellipse cx="293" cy="133" rx="6" ry="9"/><ellipse cx="327" cy="127" rx="6" ry="9"/>
-</g>
-<circle class="indicator" cx="226" cy="207" r="4"/>
-<path class="pour" d="M309 370 V418"/>
-<g class="takeaway-cup"><path class="stroke" d="M285 418 H333 L328 452 Q309 462 290 452Z"/><path class="cup-coffee" d="M289 420 H329 L325 443 Q309 450 293 443Z" fill="#9a6337"/><path class="detail" d="M333 426 Q350 422 348 437 Q347 447 330 444"/></g>
-<g class="coffee-girl">
-<path d="M425 451 Q392 444 389 416 Q387 394 410 384 L439 388 Q457 401 451 425 L446 453Z" fill="#b39a78" stroke="#594632" stroke-width="2.5"/>
-<path d="M405 411 Q383 421 373 442 L352 451" fill="none" stroke="#594632" stroke-width="8" stroke-linecap="round"/>
-<path d="M442 412 Q460 422 468 438 L487 443" fill="none" stroke="#594632" stroke-width="8" stroke-linecap="round"/>
-<path d="M392 449 Q367 465 343 463 L313 455 M434 450 Q449 469 474 468 L500 458" fill="none" stroke="#594632" stroke-width="12" stroke-linecap="round"/>
-<path d="M404 389 Q390 371 401 349 Q412 327 436 337 Q459 347 451 374 Q446 392 425 397Z" fill="#e9c6a4" stroke="#594632" stroke-width="2.5"/>
-<path d="M397 365 Q382 339 406 325 Q431 310 450 331 Q464 347 450 368 Q442 345 426 344 Q413 360 397 365Z" fill="#49372c" stroke="#49372c" stroke-width="2"/>
-<path d="M414 370 Q419 374 424 370 M438 369 Q443 372 446 367" fill="none" stroke="#594632" stroke-width="2" stroke-linecap="round"/>
-<path d="M447 380 Q455 385 448 389" fill="none" stroke="#8f5c48" stroke-width="2"/>
-</g>
-<path class="steam" d="M300 408 q-12 -12 0 -24 M315 408 q-12 -12 0 -24 M330 408 q-12 -12 0 -24"/>
-<g class="plant-leaf"><path d="M475 430 q-35 -45 -12 -52 q26 8 12 52 M488 445 q-8 -45 18 -44 q17 21 -18 44 M458 454 q-38 -25 -21 -42 q28 -2 21 42"/></g>
-</svg></div></div>
+<img class="coffee-art" tabindex="0" src="032.png" alt="تصویر دستگاه قهوه با دختر، فایل 032" /></div></div>
 <div class="slide adel-line-slide"><div class="hero-copy"><div class="eyebrow">PURE BOTANICAL OILS</div><h1>سادگیِ ناب،<br>از دل طبیعت</h1><p>روغن‌های گیاهی با رنگ، عطر و ویژگی‌های طبیعی خودشان؛ برای انتخابی آگاهانه.</p><a class="cta" href="#products">مشاهده روغن‌ها <span>←</span></a></div><div class="coffee-stage"><svg class="motion-art" tabindex="0" role="img" aria-label="دو دستگاه روغن‌گیر خطی؛ برای شروع انیمیشن موس را روی تصویر ببرید" viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg"><g class="outline"><path d="M92 150 H282 L270 205 H105Z M115 205 H260 V345 H115Z M100 345 H275 V375 H100Z M130 375 V405 H245 V375 M150 150 V105 H225 V150 M170 105 V75 H205 V105"/><path d="M340 150 H530 L518 205 H353Z M363 205 H508 V345 H363Z M348 345 H523 V375 H348Z M378 375 V405 H493 V375 M398 150 V105 H473 V150 M418 105 V75 H453 V105"/></g><g class="line"><circle cx="190" cy="270" r="20"/><circle cx="438" cy="270" r="20"/><path d="M190 250 V290 M170 270 H210 M438 250 V290 M418 270 H458 M120 320 H255 M368 320 H500"/></g><g class="oil"><path d="M290 365 Q300 378 290 390 Q280 378 290 365Z M538 365 Q548 378 538 390 Q528 378 538 365Z"/></g><path class="flow" d="M290 365 V435 M538 365 V435"/><g class="moving"><path class="oil" d="M160 88 q10 -18 20 0 q-10 18 -20 0 M195 88 q10 -18 20 0 q-10 18 -20 0 M410 88 q10 -18 20 0 q-10 18 -20 0 M445 88 q10 -18 20 0 q-10 18 -20 0"/></g><path class="line" d="M275 440 H305 M523 440 H553"/></svg></div></div>
 <div class="slide adel-line-slide"><div class="hero-copy"><div class="eyebrow">A NATURAL COLLECTION</div><h1>از دل زمین،<br>با احترام به طبیعت</h1><p>عسل، ارده و کره‌های طبیعی؛ همراهی خوش‌طعم برای لحظه‌های روزمره.</p><a class="cta" href="#collections">کشف مجموعه عادل <span>←</span></a></div><div class="coffee-stage"><svg class="motion-art" tabindex="0" role="img" aria-label="ظرف عسل و زنبور خطی؛ برای شروع انیمیشن موس را روی تصویر ببرید" viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg"><g class="outline"><path d="M220 130 H400 L390 175 Q420 205 420 250 V405 Q420 435 390 435 H230 Q200 435 200 405 V250 Q200 205 230 175Z M215 115 H405 V145 H215Z M235 95 H385 V115 H235Z"/></g><path class="line" d="M250 300 Q310 280 370 300 M250 330 Q310 310 370 330"/><path class="honey-flow flow" d="M310 175 V270"/><g class="moving"><path class="honey-flow" d="M300 270 Q310 290 320 270" fill="none" stroke-width="5"/><path class="line" d="M250 360 H370"/></g><g class="bee"><ellipse cx="470" cy="190" rx="22" ry="13" fill="#b39a78" stroke="#594632" stroke-width="2"/><path class="line" d="M460 178 L455 164 M480 178 L487 164 M460 190 V203 M472 180 V202"/><ellipse cx="455" cy="172" rx="13" ry="8" fill="#f6f1e7" stroke="#594632" stroke-width="1.5"/><ellipse cx="482" cy="171" rx="13" ry="8" fill="#f6f1e7" stroke="#594632" stroke-width="1.5"/></g><path class="line" d="M150 420 Q115 380 145 350 Q175 320 190 350 M430 420 Q465 380 435 350 Q405 320 390 350"/></svg></div></div>
 <div class="slide-nav"><button class="dot active" aria-label="اسلاید اول"></button><button class="dot" aria-label="اسلاید دوم"></button><button class="dot" aria-label="اسلاید سوم"></button></div><div class="arrows"><button id="prev" aria-label="قبلی">←</button><button id="next" aria-label="بعدی">→</button></div>
