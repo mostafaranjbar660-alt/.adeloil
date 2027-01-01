@@ -127,6 +127,17 @@ background-size:100% 100%!important}
 .adel-coffee-slide:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");background-size:260px 260px}
 .adel-coffee-slide .coffee-art{width:min(46vw,535px);filter:drop-shadow(0 10px 12px rgba(67,50,37,.16))}
 
+
+/* Hover sequence: brew, lift cup, and let the seated girl sip */
+.adel-coffee-slide .coffee-girl{opacity:0;transform:translate(18px,12px);transform-origin:430px 390px}
+.adel-coffee-slide .takeaway-cup{transform-box:fill-box;transform-origin:center}
+.adel-coffee-slide .coffee-art:hover .coffee-girl,.adel-coffee-slide .coffee-art:focus .coffee-girl{animation:girlAppear .8s ease-out 2.7s forwards}
+.adel-coffee-slide .coffee-art:hover .takeaway-cup,.adel-coffee-slide .coffee-art:focus .takeaway-cup{animation:cupToGirl 1.15s cubic-bezier(.3,.7,.2,1) 3.2s forwards}
+.adel-coffee-slide .coffee-art:hover .coffee-girl,.adel-coffee-slide .coffee-art:focus .coffee-girl{animation:girlAppear .8s ease-out 2.7s forwards, girlSip .7s ease-in-out 4.35s 2}
+@keyframes girlAppear{to{opacity:1;transform:translate(0,0)}}
+@keyframes cupToGirl{to{transform:translate(125px,-53px) scale(.82)}}
+@keyframes girlSip{50%{transform:translate(0,-5px) rotate(-2deg)}}
+
 </style></head>
 <body>
 <div class="top">انتخابی طبیعی، برای زندگی ساده‌تر</div>
@@ -171,7 +182,17 @@ background-size:100% 100%!important}
 <circle class="indicator" cx="226" cy="207" r="4"/>
 <path class="pour" d="M309 370 V418"/>
 <path class="stroke" d="M285 418 H333 L328 452 Q309 462 290 452Z"/>
-<path class="cup-coffee" d="M289 420 H329 L325 443 Q309 450 293 443Z" fill="#9a6337"/>
+<g class="takeaway-cup"><path class="stroke" d="M285 418 H333 L328 452 Q309 462 290 452Z"/><path class="cup-coffee" d="M289 420 H329 L325 443 Q309 450 293 443Z" fill="#9a6337"/><path class="detail" d="M333 426 Q350 422 348 437 Q347 447 330 444"/></g>
+<g class="coffee-girl">
+<path d="M425 451 Q392 444 389 416 Q387 394 410 384 L439 388 Q457 401 451 425 L446 453Z" fill="#b39a78" stroke="#594632" stroke-width="2.5"/>
+<path d="M405 411 Q383 421 373 442 L352 451" fill="none" stroke="#594632" stroke-width="8" stroke-linecap="round"/>
+<path d="M442 412 Q460 422 468 438 L487 443" fill="none" stroke="#594632" stroke-width="8" stroke-linecap="round"/>
+<path d="M392 449 Q367 465 343 463 L313 455 M434 450 Q449 469 474 468 L500 458" fill="none" stroke="#594632" stroke-width="12" stroke-linecap="round"/>
+<path d="M404 389 Q390 371 401 349 Q412 327 436 337 Q459 347 451 374 Q446 392 425 397Z" fill="#e9c6a4" stroke="#594632" stroke-width="2.5"/>
+<path d="M397 365 Q382 339 406 325 Q431 310 450 331 Q464 347 450 368 Q442 345 426 344 Q413 360 397 365Z" fill="#49372c" stroke="#49372c" stroke-width="2"/>
+<path d="M414 370 Q419 374 424 370 M438 369 Q443 372 446 367" fill="none" stroke="#594632" stroke-width="2" stroke-linecap="round"/>
+<path d="M447 380 Q455 385 448 389" fill="none" stroke="#8f5c48" stroke-width="2"/>
+</g>
 <path class="steam" d="M300 408 q-12 -12 0 -24 M315 408 q-12 -12 0 -24 M330 408 q-12 -12 0 -24"/>
 <g class="plant-leaf"><path d="M475 430 q-35 -45 -12 -52 q26 8 12 52 M488 445 q-8 -45 18 -44 q17 21 -18 44 M458 454 q-38 -25 -21 -42 q28 -2 21 42"/></g>
 </svg></div></div>
@@ -194,5 +215,5 @@ background-size:100% 100%!important}
 <section class="quote"><p>«سادگیِ ناب، طعمِ واقعی»</p><span>PURE BY NATURE · ADEL</span></section>
 </main><footer class="footer"><a class="logo" href="#">ADEL</a><p>عادل؛ دنیایی از محصولات طبیعی</p><p>© ADEL — تمامی حقوق محفوظ است.</p></footer>
 <script>
-(()=>{const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')];let current=0,timer;function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));}function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),5500)}dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);restart()}));document.getElementById('next').addEventListener('click',()=>{show(current+1);restart()});document.getElementById('prev').addEventListener('click',()=>{show(current-1);restart()});const coffee=document.querySelector('.adel-coffee-slide .coffee-art');if(coffee){coffee.addEventListener('mouseenter',()=>clearInterval(timer));coffee.addEventListener('mouseleave',restart);coffee.addEventListener('focus',()=>clearInterval(timer));coffee.addEventListener('blur',restart);}restart();})();
+(()=>{const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')];let current=0,timer;function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));}function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),5500)}dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);restart()}));document.getElementById('next').addEventListener('click',()=>{show(current+1);restart()});document.getElementById('prev').addEventListener('click',()=>{show(current-1);restart()});const coffee=document.querySelector('.adel-coffee-slide .coffee-art');if(coffee){coffee.addEventListener('mouseenter',()=>clearInterval(timer));coffee.addEventListener('mouseleave',restart);coffee.addEventListener('focus',()=>clearInterval(timer));coffee.addEventListener('blur',restart);coffee.addEventListener('touchstart',()=>clearInterval(timer),{passive:true});}restart();})();
 </script></body></html>
