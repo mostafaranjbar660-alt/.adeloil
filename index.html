@@ -199,14 +199,21 @@ background-size:100% 100%!important}
 .adel-coffee-slide:before{background:linear-gradient(270deg,rgba(246,241,231,.94) 0%,rgba(246,241,231,.72) 25%,rgba(246,241,231,0) 55%)!important}
 .adel-coffee-slide:after{display:none!important}
 
-/* Static full-bleed landscape hero: no animation, no overlays or machine */
-.slider,.hero-slider,.slides{height:calc(100vh - 76px)!important;min-height:520px!important}
-.adel-coffee-slide{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;min-height:calc(100vh - 76px)!important}
+
+/* Exact uploaded ADEL landscape image; static full-width hero */
+.adel-coffee-slide{
+ background-image:url("adel-bg-small.jpg")!important;
+ background-size:cover!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ background-color:#eee5d3!important;
+ min-height:calc(100vh - 76px)!important;
+}
 .adel-coffee-slide:before,.adel-coffee-slide:after{display:none!important;content:none!important}
-.adel-coffee-slide .coffee-stage,.adel-coffee-slide .coffee-art{display:none!important}
+.adel-coffee-slide .coffee-stage,.adel-coffee-slide .coffee-art,
 .adel-coffee-slide .hero-copy{display:none!important}
-.adel-coffee-slide{animation:none!important;transition:none!important}
-.adel-coffee-slide *{animation:none!important;transition:none!important}
+.adel-coffee-slide,.adel-coffee-slide *{animation:none!important;transition:none!important}
+.hero{height:calc(100vh - 76px)!important;min-height:520px!important}
 </style></head>
 <body>
 <div class="top">انتخابی طبیعی، برای زندگی ساده‌تر</div>
