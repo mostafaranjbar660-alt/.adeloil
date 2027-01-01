@@ -175,6 +175,24 @@ background-size:100% 100%!important}
 @keyframes cupToGirl{to{transform:translate(115px,-48px) scale(.8)}}
 @keyframes girlSip{50%{transform:translate(0,-5px) rotate(-2deg)}}
 @media(max-width:760px){.adel-coffee-slide .coffee-art{width:min(76vw,430px);transform:translateY(100px)}.adel-coffee-slide .hero-copy{align-self:flex-start;margin-top:8px}.adel-coffee-slide:before{background:linear-gradient(180deg,rgba(246,241,231,.96),rgba(246,241,231,.68) 42%,rgba(246,241,231,.04))!important}}
+
+/* Reliable hover-to-brew interaction: keep the exact illustration in place */
+.adel-coffee-slide .coffee-art{cursor:pointer;touch-action:pan-y}
+.adel-coffee-slide .coffee-art .pour{stroke:#89532f;stroke-width:4;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;opacity:0}
+.adel-coffee-slide .coffee-art .cup-coffee{transform:scaleY(0);transform-origin:50% 100%}
+.adel-coffee-slide .coffee-art .coffee-girl{opacity:0;transform:translate(8px,8px);transform-origin:430px 390px}
+.adel-coffee-slide .coffee-art .takeaway-cup{transform-box:fill-box;transform-origin:center}
+.adel-coffee-slide .coffee-art.brewing .pour{opacity:1;animation:adelPour 1.15s ease-in-out .2s forwards}
+.adel-coffee-slide .coffee-art.brewing .cup-coffee{animation:adelFill .75s ease-out 1.3s forwards}
+.adel-coffee-slide .coffee-art.brewing .steam{animation:adelSteam 1.5s ease-in-out 2s 2}
+.adel-coffee-slide .coffee-art.brewing .coffee-girl{animation:adelGirlIn .55s ease-out 2.45s forwards,adelGirlSip .6s ease-in-out 4s 2}
+.adel-coffee-slide .coffee-art.brewing .takeaway-cup{animation:adelCupLift .9s cubic-bezier(.25,.7,.2,1) 3.25s forwards}
+@keyframes adelPour{to{stroke-dashoffset:0}}
+@keyframes adelFill{to{transform:scaleY(1)}}
+@keyframes adelSteam{0%{opacity:0;transform:translateY(7px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-12px)}}
+@keyframes adelGirlIn{to{opacity:1;transform:translate(0,0)}}
+@keyframes adelCupLift{to{transform:translate(112px,-48px) scale(.82)}}
+@keyframes adelGirlSip{50%{transform:translate(0,-5px) rotate(-2deg)}}
 </style></head>
 <body>
 <div class="top">انتخابی طبیعی، برای زندگی ساده‌تر</div>
@@ -218,7 +236,6 @@ background-size:100% 100%!important}
 </g>
 <circle class="indicator" cx="226" cy="207" r="4"/>
 <path class="pour" d="M309 370 V418"/>
-<path class="stroke" d="M285 418 H333 L328 452 Q309 462 290 452Z"/>
 <g class="takeaway-cup"><path class="stroke" d="M285 418 H333 L328 452 Q309 462 290 452Z"/><path class="cup-coffee" d="M289 420 H329 L325 443 Q309 450 293 443Z" fill="#9a6337"/><path class="detail" d="M333 426 Q350 422 348 437 Q347 447 330 444"/></g>
 <g class="coffee-girl">
 <path d="M425 451 Q392 444 389 416 Q387 394 410 384 L439 388 Q457 401 451 425 L446 453Z" fill="#b39a78" stroke="#594632" stroke-width="2.5"/>
@@ -256,27 +273,27 @@ background-size:100% 100%!important}
  const slides=[...document.querySelectorAll('.slide')];
  const dots=[...document.querySelectorAll('.dot')];
  const next=document.getElementById('next'),prev=document.getElementById('prev');
- let current=0,timer=null,paused=false;
+ let current=Math.max(0,slides.findIndex(s=>s.classList.contains('active'))),timer=null,paused=false;
  function show(n){
   current=(n+slides.length)%slides.length;
   slides.forEach((s,i)=>s.classList.toggle('active',i===current));
   dots.forEach((d,i)=>d.classList.toggle('active',i===current));
  }
- function stop(){clearInterval(timer);timer=null}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
  function start(){stop();if(!paused)timer=setInterval(()=>show(current+1),6500)}
  dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start()}));
  next?.addEventListener('click',()=>{show(current+1);start()});
  prev?.addEventListener('click',()=>{show(current-1);start()});
  const coffee=document.querySelector('.adel-coffee-slide .coffee-art');
  if(coffee){
-  const begin=()=>{paused=true;stop();coffee.classList.remove('brewing');void coffee.offsetWidth;coffee.classList.add('brewing')};
-  const end=()=>{paused=false;coffee.classList.remove('brewing');start()};
-  coffee.addEventListener('mouseenter',begin);
-  coffee.addEventListener('mouseleave',end);
-  coffee.addEventListener('focus',begin);
-  coffee.addEventListener('blur',end);
+  const begin=()=>{paused=true;stop();coffee.classList.remove('brewing');void coffee.getBoundingClientRect();coffee.classList.add('brewing')};
+  const end=()=>{coffee.classList.remove('brewing');paused=false;start()};
+  coffee.addEventListener('pointerenter',begin);
+  coffee.addEventListener('pointerleave',end);
+  coffee.addEventListener('focusin',begin);
+  coffee.addEventListener('focusout',end);
   coffee.addEventListener('touchstart',begin,{passive:true});
-  coffee.addEventListener('touchend',()=>{setTimeout(end,5200)},{passive:true});
+  coffee.addEventListener('touchend',()=>{window.setTimeout(end,5200)},{passive:true});
  }
  start();
 })();
